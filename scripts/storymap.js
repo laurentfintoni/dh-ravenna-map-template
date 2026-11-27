@@ -146,6 +146,15 @@ $(window).on('load', function() {
     var overlay;  // URL of the overlay for in-focus chapter
     var geoJsonOverlay;
 
+    // Course addition: the columns the map itself uses. Every other column
+    // in Chapters.csv is shown as metadata under the chapter description.
+    var STORYMAP_COLUMNS = [
+      'Chapter', 'Media Link', 'Media Credit', 'Media Credit Link',
+      'Description', 'Zoom', 'Marker', 'Marker Color', 'Location',
+      'Latitude', 'Longitude', 'Overlay', 'Overlay Transparency',
+      'GeoJSON Overlay', 'GeoJSON Feature Properties'
+    ];
+
     for (i in chapters) {
       var c = chapters[i];
 
@@ -261,6 +270,27 @@ $(window).on('load', function() {
         .append(media ? mediaContainer : '')
         .append(media ? source : '')
         .append('<p class="description">' + c['Description'] + '</p>');
+
+      // Course addition: list the metadata columns, header as label
+      // (underscores become spaces, first letter capitalised).
+      // Skips empty cells and columns whose name starts with _ (private notes).
+      // Values are inserted as plain text; web addresses become links.
+      var metaList = $('<dl></dl>', { class: 'chapter-meta' });
+      for (var key in c) {
+        var value = String(c[key] || '').trim();
+        if (!key || key.charAt(0) === '_' || value === '' ||
+            STORYMAP_COLUMNS.indexOf(key) > -1) { continue; }
+        var label = key.replace(/_/g, ' ');
+        label = label.charAt(0).toUpperCase() + label.slice(1);
+        metaList.append($('<dt></dt>').text(label));
+        if (/^https?:\/\//i.test(value)) {
+          metaList.append($('<dd></dd>').append(
+            $('<a></a>', { href: value, target: '_blank', text: value })));
+        } else {
+          metaList.append($('<dd></dd>').text(value));
+        }
+      }
+      if (metaList.children().length) { container.append(metaList); }
 
       $('#contents').append(container);
 

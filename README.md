@@ -32,7 +32,7 @@ The safest way to edit it:
 
 Small corrections can be made directly on GitHub. 
 
-**Do not rename the columns or the files.** The map finds its data by these exact names.
+**Do not rename the files or the columns in the first table below.** The map finds its data by these exact names. Metadata columns (second table) can be renamed freely.
 
 ### Columns in the map template 
 
@@ -54,7 +54,15 @@ This is what each existing column 'does' and how you can use them. Remember ever
 
 ### Columns for your metadata
 
-The map ignores these columns, but your project needs them. They make this file your metadata table as well as your story. You can add more columns of your own.
+Any column that is not in the table above is a metadata column. The map shows it under the chapter's text, with the column name as its label, so this file is your metadata table as well as your story.
+
+- **Add your own columns** after the existing ones, following your metadata model. They appear on the map automatically.
+- **Name each column the way you want its label to read**, for example `Data` or `Fonte`. Underscores are shown as spaces and the first letter is capitalised, so `place_type` reads "Place type".
+- **Empty cells are not shown**, so a chapter can leave a column blank.
+- **To keep a column off the map**, start its name with `_`, for example `_notes`. Use this for working notes.
+- **Web addresses** (starting with `http://` or `https://`) are shown as links.
+
+The template starts with these four, which you can keep, rename or delete:
 
 | Column | What to write |
 |---|---|
