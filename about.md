@@ -3,36 +3,36 @@ layout: page
 title: About this project
 ---
 
-<!-- Write your documentation below in Markdown. Keep the three lines between the dashes at the top. -->
+<!-- Write your documentation below in Markdown. Keep the lines between the dashes at the top. -->
 
 ## Research question
 
-What does your map ask, and why does it matter?
+_What questions does your project seek to answer, why, and how?_ 
 
 ## Data and sources
 
-Where your data comes from, and how you selected it.
+_Where your data comes from, and how did you select it?_
 
-| Source | What you took | Licence |
-|---|---|---|
-| Example: Wikidata | painting titles, artists, museums | CC0 |
+_Put links [here]() to your data table._
 
 ## Data model and metadata
 
-How a row in `csv/Chapters.csv` is organised, and what each of your own columns means.
+_How did you model your objects and which metadata did you choose?_
+
+_Put links [here]() to your E/R diagram and metadata table._
 
 ## Method
 
-The steps you followed: cleaning, coordinates, images, authority links.
+_The steps you followed: finding data, cleaning it, what extra (meta)data did you look for (e.g. coordinates, publishers etc), what authority links you chose etc._
 
 ## Rights
 
-The licence of your data, texts and images.
+_The licences for your data, texts and images. This is the same info that goes into your README.md file_
 
 ## Use of generative AI
 
-Whether and how you used GenAI tools.
+_Whether and how you used GenAI tools._
 
 ## Credits
 
-Who did what.
+_Who did what._

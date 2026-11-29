@@ -10,7 +10,14 @@ Each chapter/part of your story is controlled by one row in a table (csv/Chapter
 
 This template requires no Google account, no API key, or no additional code to be used. You can absolutely add things to it if you want, but you must figure it out yourself and document your choices. Lesson 11 will offer some ideas. 
 
+⚠️⚠️
+
 The template is pre-loaded with a sample story about four monuments in Ravenna. **Replace it with your own**.
+
+This README.md file will be copied with the template. You must **replace it with your own** before submitting your project! See the exam guidelines and slides for lessons 10-13. 
+
+⚠️⚠️
+
 
 ## How to use this template
 
