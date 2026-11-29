@@ -103,6 +103,7 @@ $(window).on('load', function() {
     document.title = getSetting('_mapTitle');
     $('#header').append('<h1>' + (getSetting('_mapTitle') || '') + '</h1>');
     $('#header').append('<h2>' + (getSetting('_mapSubtitle') || '') + '</h2>');
+    $('#header').append('<p class="about-link"><a href="about.html">About this project</a></p>');
 
     // Add logo
     if (getSetting('_mapLogo')) {
@@ -509,7 +510,7 @@ $(window).on('load', function() {
    */
   function changeAttribution() {
     var attributionHTML = $('.leaflet-control-attribution')[0].innerHTML;
-    var credit = 'View <a href="'
+    var credit = '<a href="about.html">About this project</a> | View <a href="'
       // Show Google Sheet URL if the variable exists and is not empty, otherwise link to Chapters.csv
       + (typeof googleDocURL !== 'undefined' && googleDocURL ? googleDocURL : './csv/Chapters.csv')
       + '" target="_blank">data</a>';

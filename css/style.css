@@ -191,3 +191,9 @@ h2 {
   font-size: 1.1em;
   font-weight: normal;
 }
+
+/* Link to the About page (about.md), under the subtitle */
+.about-link {
+  margin: 4px 0 0;
+  font-size: 0.9em;
+}

@@ -78,6 +78,17 @@ The template starts with these four, which you can keep, rename or delete:
 
 PS: the coordinates do not need to be 100% perfect, if your marker is a little off it's ok! 
 
+## Your About page
+
+Your map has a second page, **About this project**, linked under the title and in the credits line at the bottom of the map. Use it for your project documentation.
+
+1. Open `about.md` and click the pencil.
+2. **Keep the three lines between the dashes at the top** (`---`, `layout: page`, `title: ...`). You can change the text after `title:`.
+3. Replace the sample sections with your own text, written in Markdown (as in lesson 03): `##` for a heading, `-` for a list, `[text](address)` for a link.
+4. Click **Commit changes**, wait two minutes, then reload `https://YOUR-USERNAME.github.io/YOUR-REPO/about.html` while holding Shift.
+
+Do not rename or move `about.md`, `_config.yml` or the `_layouts` folder.
+
 ## If something goes wrong
 
 | What you see | What to check |
@@ -105,7 +116,7 @@ Use your own key, not someone else's. If the key stops working, the background s
 
 ## Credits and licence
 
-This template is adapted from [Leaflet Storymaps with Google Sheets](https://github.com/HandsOnDataViz/leaflet-storymaps-with-google-sheets) by Jack Dougherty and Ilya Ilyankou, described in [*Hands-On Data Visualization*](https://handsondataviz.org/leaflet-storymaps-with-google-sheets.html). The code is under the MIT licence (see `LICENSE`). Map data © OpenStreetMap contributors. Sample images are from Wikimedia Commons, credited in each chapter.
+This template is adapted from [Leaflet Storymaps with Google Sheets](https://github.com/HandsOnDataViz/leaflet-storymaps-with-google-sheets) by Jack Dougherty and Ilya Ilyankou, described in [*Hands-On Data Visualization*](https://handsondataviz.org/leaflet-storymaps-with-google-sheets.html). The code is under the MIT licence (see `LICENSE`). Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/). Sample images are from Wikimedia Commons, credited in each chapter.
 
 ## GenAI Disclosure
 
