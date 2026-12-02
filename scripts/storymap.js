@@ -153,8 +153,50 @@ $(window).on('load', function() {
       'Chapter', 'Media Link', 'Media Credit', 'Media Credit Link',
       'Description', 'Zoom', 'Marker', 'Marker Color', 'Location',
       'Latitude', 'Longitude', 'Overlay', 'Overlay Transparency',
-      'GeoJSON Overlay', 'GeoJSON Feature Properties'
+      'GeoJSON Overlay', 'GeoJSON Feature Properties', 'Line'
     ];
+
+    // Course addition: lines between markers (Options: Connect Markers With Lines).
+    // All segments are drawn faint and dashed on load; segments up to the
+    // chapter in focus are drawn solid. Each segment takes the colour of the
+    // marker it leads to. Write no in a chapter's Line column to break the line
+    // before that chapter. Hidden markers are skipped.
+    var MARKER_HEX = {
+      'red': '#a23337', 'orange-dark': '#d73f29', 'orange': '#ef9228',
+      'yellow': '#f5bb3a', 'blue-dark': '#286273', 'blue': '#1b75bb',
+      'cyan': '#32a9dd', 'purple': '#5b396c', 'violet': '#90278e',
+      'pink': '#c057a0', 'green-dark': '#006838', 'green': '#009549',
+      'green-light': '#70b044', 'black': '#231f20', 'white': '#ffffff'
+    };
+    var LINE_AHEAD = { opacity: 0.35, weight: 3, dashArray: '6 8' };
+    var LINE_DONE = { opacity: 0.9, weight: 4, dashArray: null };
+    var lineSegments = [];  // { line: L.polyline, to: chapter index }
+
+    var drawLines = function() {
+      if (String(getSetting('_connectMarkers') || '').trim().toLowerCase() !== 'yes') { return; }
+      var prev = null;
+      for (var i = 0; i < chapters.length; i++) {
+        var c = chapters[i];
+        if (!markers[i] || c['Marker'] === 'Hidden') { continue; }
+        var breakHere = String(c['Line'] || '').trim().toLowerCase() === 'no';
+        if (prev !== null && !breakHere) {
+          var name = String(c['Marker Color'] || 'blue').trim();
+          var color = name.charAt(0) === '#' ? name : (MARKER_HEX[name] || MARKER_HEX['blue']);
+          var line = L.polyline(
+            [markers[prev].getLatLng(), markers[i].getLatLng()],
+            $.extend({ color: color, interactive: false }, LINE_AHEAD)
+          ).addTo(map);
+          lineSegments.push({ line: line, to: i });
+        }
+        prev = i;
+      }
+    };
+
+    var updateLines = function(k) {
+      for (var s = 0; s < lineSegments.length; s++) {
+        lineSegments[s].line.setStyle(lineSegments[s].to <= k ? LINE_DONE : LINE_AHEAD);
+      }
+    };
 
     for (i in chapters) {
       var c = chapters[i];
@@ -340,6 +382,7 @@ $(window).on('load', function() {
 
           currentlyInFocus = i;
           markActiveColor(currentlyInFocus);
+          updateLines(currentlyInFocus);
 
           // Remove overlay tile layer if needed
           if (overlay && map.hasLayer(overlay)) {
@@ -473,6 +516,7 @@ $(window).on('load', function() {
       }
     }
     map.fitBounds(bounds);
+    drawLines();
 
     $('#map, #narration, #title').css('visibility', 'visible');
     $('div.loader').css('visibility', 'hidden');

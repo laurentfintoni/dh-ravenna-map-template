@@ -62,7 +62,8 @@ This is what each existing column 'does' and how you can use them. Remember ever
 | `Description` | The text of the chapter. |
 | `Zoom` | How close the map zooms: 13 is a whole town, 17 is a single building. ⚠️ The zoom value for the first line, the 'About' chapter, controls the default zoom when your site is first loaded! |
 | `Marker` | `Numbered` (automatic), a number or letter of your choice, `Plain`, or `Hidden`. |
-| `Marker Color` | `blue`, `red`, `green`, `orange`, `purple`, `black` and others. |
+| `Marker Color` | `red`, `orange-dark`, `orange`, `yellow`, `blue-dark`, `blue`, `cyan`, `purple`, `violet`, `pink`, `green-dark`, `green`, `green-light`, `black`, `white`. |
+| `Line` | Leave blank to connect this chapter's marker to the previous one. Write `no` to break the line here: the line stops at the previous marker and starts again from this one. Only used if `Connect Markers With Lines` is `yes` in `csv/Options.csv` (see "Lines between your markers" below). |
 | `Location` | The name of the place, for your own reference. |
 | `Latitude`, `Longitude` | The coordinates of the place, as decimal numbers with a point: `44.420556` and `12.196389`. |
 | `Overlay`, `Overlay Transparency`, `GeoJSON Overlay`, `GeoJSON Feature Properties` | Optional and advanced: leave blank unless you feel comfortable using them. |
@@ -92,6 +93,15 @@ The template includes the following four extra columns, which you can keep, rena
 - **By hand.** On [openstreetmap.org](https://www.openstreetmap.org), right-click the place and choose **Show address**. The two numbers shown are latitude and longitude, in that order. You can also use GoogleMaps or Geonames, however note that the map itself uses OpenStreetMap for its layer so it is likely to give you the most accurate coordinates. 
 
 The coordinates do not need to be 100% perfect, if your marker is a little off it's ok! 
+
+## Lines between your markers
+
+The map draws a line from each marker to the next, in the order of your chapters. When the map opens, the whole route is shown as a faint dashed line; as you scroll, the part of the route you have already travelled becomes solid. Each part of the line takes the colour of the marker it leads to.
+
+1. In `csv/Options.csv`, `Connect Markers With Lines` is set to `yes`. Set it to `no` to turn the lines off.
+2. To break the line, for example between two separate routes, write `no` in the `Line` column of the chapter where the new route starts. In the sample, the line breaks before the Basilica of Sant'Apollinare Nuovo.
+
+Markers set to `Hidden` and chapters without coordinates are skipped. Lines are straight: they do not follow roads or rivers.
 
 ## Your About page
 

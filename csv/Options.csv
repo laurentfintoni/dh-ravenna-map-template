@@ -15,6 +15,7 @@ Active Chapter Background Color,,Optional
 Media Container Height,300,"Maximum height of images, in pixels"
 Pixels After Final Chapter,600,"Empty space after the last chapter, in pixels (at least 100)"
 Enable Lightbox for Images,yes,yes or no: click on an image to enlarge it
+Connect Markers With Lines,yes,"yes or no: draw a line from each marker to the next, in chapter order. To break the line before a chapter, write no in its Line column in Chapters.csv"
 Credits,,Section heading: do not edit this row
 Author Name,Add your names,"Appears in the map credits as ""View data by..."""
 Author Email or Website,,Optional: makes the author name a link

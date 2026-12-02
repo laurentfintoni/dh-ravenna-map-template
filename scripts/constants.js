@@ -20,5 +20,6 @@ var constants = {
   _narrativeActive: 'Active Chapter Background Color',
   _narrativeLink: 'Narrative Link Color',
   _googleAnalytics: 'Google Analytics Tracking ID',
-  _enableLightbox: 'Enable Lightbox for Images'
+  _enableLightbox: 'Enable Lightbox for Images',
+  _connectMarkers: 'Connect Markers With Lines'
 };
