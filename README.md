@@ -66,7 +66,7 @@ This is what each existing column 'does' and how you can use them. Remember ever
 | `Line` | Leave blank to connect this chapter's marker to the previous one. Write `no` to break the line here: the line stops at the previous marker and starts again from this one. Only used if `Connect Markers With Lines` is set to `yes` in `csv/Options.csv` (see "Lines between your markers" below). |
 | `Location` | The name of the place, for your own reference. |
 | `Latitude`, `Longitude` | The coordinates of the place, as decimal numbers with a point: `44.420556` and `12.196389`. |
-| `Overlay`, `Overlay Transparency`, `GeoJSON Overlay`, `GeoJSON Feature Properties` | Optional and advanced: leave blank unless you feel comfortable using them. |
+| `Overlay`, `Overlay Transparency`, `GeoJSON Overlay`, `GeoJSON Feature Properties` | Optional and advanced: leave blank unless you feel comfortable using them. For a historical map in `Overlay`, see "Optional: use a historical map (georeferencing)" below. |
 
 ### Columns for your metadata
 
@@ -125,7 +125,33 @@ The map draws a line from each marker to the next, in the order of your chapters
 
 Markers set to `Hidden` and chapters without coordinates are skipped. Lines are straight: they do not follow roads or rivers.
 
-## Optional: a different background map
+## Optional: use a historical map (georeferencing)
+
+You can lay a historical map over the background map, as we saw in [lesson 11](https://github.com/laurentfintoni/dh-ravenna-26-27/tree/main/lessons/11). The map must be georeferenced first. To do this you can use [Allmaps](https://allmaps.org/).
+
+1. **Find a map available through IIIF.** Many libraries and archives offer one: look for the IIIF logo or a "IIIF manifest" link on the item's page. IIIF has a [list of resources](https://iiif.io/guides/finding_resources/). Many US institutions have historical maps of Italy.  
+2. **Georeference it in [Allmaps Editor](https://editor.allmaps.org).** You need the IIIF manifest link. And then simply follow the instructions as we saw in the lesson. You draw a mask and at least three control points in different parts of it. Depending on the information already in the IIIF manifest, the Allmaps editor will be prepare the mask and points for you.  
+3. **Copy your annotation link.** Allmaps saves your work as an annotation, at an address like `https://annotations.allmaps.org/maps/98c38c0b38b5c863`. 
+4. ⚠️ **You must transform this link.** The annotation link alone does not work in your template. You must copy it at the end of this link `https://allmaps.xyz/{z}/{x}/{y}.png?url=`, like this:
+
+   ```
+   https://allmaps.xyz/{z}/{x}/{y}.png?url=https://annotations.allmaps.org/maps/98c38c0b38b5c863
+   ```
+
+5. **Paste the .xyz link in the `Overlay` column of every chapter** where the historical map should appear. The map shows only while that chapter is on screen; a chapter with an empty `Overlay` shows the modern background.
+6. **Set the transparency.** The column `Overlay Transparency` controls how the two maps appear. A number between `0.1` (almost invisible) and `1` (fully visible, the default). Something like `0.7` lets the modern streets show through, which helps comparison.
+7. **Credit the historical map** in your `source` and `rights` columns, including the institution holding it and its rights statement. You can also add this to your documentation. 
+8. **Choose your zoom levels for your map.** The historical map only looks as good as its level of detail:
+    - A map of a whole country or region (for example the 1849 map of Italy we saw in class) works when the map is zoomed out (`Zoom` around 6). Close up, at the level of a single building, it becomes blurry and has nothing to show.
+    - A city plan (for example the 1881 plan of Milan we saw in class) can replace the modern map even close up (`Zoom` 15 to 17).
+    - The historical map covers only its own area: outside it, you see the modern map.
+
+| What you see | What to check |
+|---|---|
+| No historical map | The `Overlay` cell must start with `https://allmaps.xyz/` and contain `{z}/{x}/{y}`, not just the annotation link. Check the chapter is on screen and the map is zoomed to the area the historical map covers. |
+| The historical map is in the wrong place or distorted | Go back to Allmaps Editor and check or add control points. Changes show in your map without editing the CSV. |
+
+## Optional: a different background/modern map
 
 The template uses the standard OpenStreetMap background, which needs no registration. If you prefer a lighter background (CARTO Positron):
 
@@ -138,6 +164,7 @@ Use your own key, not someone else's. If the key stops working, the background s
 ## Don't forget! 
 
 - Licenses for your materials. 
+- All the prototype requirements in the [guidelines](https://github.com/laurentfintoni/dh-ravenna-26-27/blob/main/exam_guidelines.md). 
 
 ## Credits and licence
 
