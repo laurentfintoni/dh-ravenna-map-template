@@ -139,7 +139,7 @@ You can lay a historical map over the background map, as we saw in [lesson 11](h
    ```
 
 5. **Paste the .xyz link in the `Overlay` column of every chapter** where the historical map should appear. The map shows only while that chapter is on screen; a chapter with an empty `Overlay` shows the modern background.
-6. **Set the transparency.** The column `Overlay Transparency` controls how the two maps appear. A number between `0.1` (almost invisible) and `1` (fully visible, the default). Something like `0.7` lets the modern streets show through, which helps comparison. If you this column is empty or the value is set to `0` it will instead become `1`.
+6. **Set the transparency.** The column `Overlay Transparency` controls how the two maps appear. A number between `0.1` (almost invisible) and `1` (fully visible, the default). Something like `0.7` lets the modern streets show through, which helps comparison. If this column is empty or the value is set to `0` it will instead become `1`.
 7. **Credit the historical map** in your `source` and `rights` columns, including the institution holding it and its rights statement. You can also add this to your documentation. 
 8. **Choose your zoom levels for your map.** The historical map only looks as good as its level of detail:
     - A map of a whole country or region (for example the 1849 map of Italy we saw in class) works when the map is zoomed out (`Zoom` around 6). Close up, at the level of a single building, it becomes blurry and has nothing to show.
