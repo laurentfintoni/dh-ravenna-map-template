@@ -110,11 +110,12 @@ Your map has a second page, **About this project**, linked under the title and i
 | What you see | What to check |
 |---|---|
 | A message saying the map could not read `csv/Options.csv` | Both files must be inside the `csv` folder and be called exactly `Options.csv` and `Chapters.csv`. |
-| The page loads but the map is grey or in the sea | A latitude or longitude is missing, swapped, or written with a comma instead of a point. |
+| A marker is missing and the map does not move to that chapter | Its latitude or longitude is empty, or written with a comma instead of a point. |
+| A marker is in the wrong place, for example in the sea or on another continent | Its latitude and longitude are swapped. Latitude comes first, then longitude. |
 | Text shows strange characters instead of accented letters | Save the file again as CSV with **UTF-8** encoding. |
 | An image does not appear | The address in `Media Link` must end in `.jpg`, `.jpeg`, `.png` or `.gif`. For your own files, check the name matches exactly, including capital letters. |
 | Your changes do not appear | Wait two minutes, then reload the page while holding Shift. Check for a green tick next to your last commit in GitHub. |
-| A chapter is missing or columns look shifted | A row has too many or too few columns. Open the file in a spreadsheet and check the row> |
+| A chapter is missing or columns look shifted | A row has too many or too few columns. Open the file in a spreadsheet and check the row. |
 
 ## Optional: Lines between your markers
 
